@@ -1,0 +1,23 @@
+name: Extract ZIP
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  extract:
+    if: "!contains(github.event.head_commit.message, 'Extract ZIP contents')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          ls *.zip >/dev/null 2>&1 || exit 0
+          mkdir -p /tmp/x && unzip -o '*.zip' -d /tmp/x
+          rm -rf /tmp/x/.git /tmp/x/node_modules /tmp/x/.env
+          if [ ! -f /tmp/x/package.json ]; then d=$(find /tmp/x -maxdepth 3 -name package.json | head -1); if [ -n "$d" ]; then mkdir -p /tmp/x2 && cp -a "$(dirname "$d")"/. /tmp/x2/ && rm -rf /tmp/x && mv /tmp/x2 /tmp/x; fi; fi
+          cp -a /tmp/x/. .
+          rm -f *.zip
+          rm -rf node_modules .env
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Extract ZIP contents"
+          git push
