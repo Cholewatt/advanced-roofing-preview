@@ -1,0 +1,6 @@
+{
+  "name": "Advanced Roofing & Building",
+  "description": "Multi-page website for Advanced Roofing & Building (Robert Strudwick, sole trader), serving Woking and Guildford with roof repairs, re-roofs, chimneys, leadwork, and free drone inspections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

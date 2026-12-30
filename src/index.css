@@ -1,0 +1,482 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-slate-deep: #111820;
+  --color-slate-base: #18222d;
+  --color-slate-raised: #202c3a;
+  --color-slate-line: #2d3c4d;
+
+  --color-clay-600: #9e4125;
+  --color-clay-500: #b34e2e;
+  --color-clay-400: #cc6b49;
+  --color-clay-100: #f3e4de;
+
+  --color-stone-canvas: #f4f3ef;
+  --color-stone-paper: #faf9f6;
+  --color-stone-line: #d6d5cf;
+  --color-ink-primary: #141b22;
+  --color-ink-secondary: #434d58;
+  --color-ink-muted: #5f6974;
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    background-color: var(--color-stone-canvas);
+    color: var(--color-ink-primary);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-clay-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Roof tile repeating SVG texture patterns */
+.tile-pattern-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48' viewBox='0 0 64 48'%3E%3Cpath d='M0 24h64M0 48h64M32 0v24M0 24v24M64 24v24' fill='none' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+.tile-pattern-slate {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='40' viewBox='0 0 72 40'%3E%3Cpath d='M0 20c9 0 9 10 18 10s9-10 18-10 9 10 18 10 9-10 18-10M-18 0c9 0 9 10 18 10s9-10 18-10 9 10 18 10 9-10 18-10 9 10 18 10' fill='none' stroke='%23ffffff' stroke-opacity='0.04' stroke-width='1.1'/%3E%3C/svg%3E");
+}
+
+.tile-pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48' viewBox='0 0 64 48'%3E%3Cpath d='M0 24h64M0 48h64M32 0v24M0 24v24M64 24v24' fill='none' stroke='%23141b22' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+.hatch-pattern-light {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    rgba(20, 27, 34, 0.028) 10px,
+    rgba(20, 27, 34, 0.028) 11px
+  );
+}
+
+/* Roofline diagonal clip motifs */
+.roof-divider-down {
+  clip-path: polygon(0 0, 100% 36px, 100% 100%, 0 100%);
+  margin-top: -36px;
+}
+
+.roof-divider-gable {
+  clip-path: polygon(0 28px, 50% 0, 100% 28px, 100% 100%, 0 100%);
+  margin-top: -28px;
+}
+
+/* Scroll reveal animations (compositor-only) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translate3d(-24px, 0, 0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translate3d(24px, 0, 0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Page transition entrance */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Marquee trust strip */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Hero & illustration animations */
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+  }
+  50% {
+    transform: translate3d(6%, -4px, 0);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+  }
+}
+
+@keyframes cloudDriftFast {
+  0% {
+    transform: translate3d(5%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-6%, 3px, 0);
+  }
+  100% {
+    transform: translate3d(5%, 0, 0);
+  }
+}
+
+@keyframes droneHover {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes droneSweep {
+  0%, 100% {
+    transform: translate3d(-28px, 0, 0);
+  }
+  50% {
+    transform: translate3d(28px, 0, 0);
+  }
+}
+
+@keyframes scanPulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes rotorSpin {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.35);
+  }
+}
+
+@keyframes scanBeamDown {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(115px);
+    opacity: 0;
+  }
+}
+
+.anim-cloud-slow {
+  animation: cloudDriftSlow 26s ease-in-out infinite;
+}
+
+.anim-cloud-fast {
+  animation: cloudDriftFast 18s ease-in-out infinite;
+}
+
+.anim-drone-hover {
+  animation: droneHover 4.2s ease-in-out infinite;
+}
+
+.anim-drone-sweep {
+  animation: droneSweep 9s ease-in-out infinite;
+}
+
+.anim-scan-pulse {
+  animation: scanPulse 2.8s ease-in-out infinite;
+}
+
+.anim-scan-beam {
+  animation: scanBeamDown 3.4s ease-in-out infinite;
+}
+
+.anim-rotor {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rotorSpin 0.16s linear infinite;
+}
+
+/* Interactive card shine & lift */
+.roof-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.roof-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 65%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.roof-card:hover {
+  transform: translate3d(0, -4px, 0);
+}
+
+.roof-card:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+/* Primary button shine */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-22deg);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  transform: translate3d(420%, 0, 0) skewX(-22deg);
+}
+
+/* Nav underline effect */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: var(--color-clay-400);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-underline:hover::after,
+.nav-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Smooth CSS grid accordion */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Hero photography Ken Burns animation */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+}
+
+.anim-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Scroll reveal with subtle clip-path for photographs */
+.photo-reveal {
+  opacity: 0;
+  clip-path: inset(6% 0 0 0);
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, clip-path, transform;
+}
+
+.photo-reveal.is-visible {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hover zoom & overlay fade for photographic frames/cards */
+.photo-card-img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.4s ease;
+  will-change: transform;
+}
+
+.photo-card:hover .photo-card-img {
+  transform: scale(1.055);
+}
+
+.photo-card-overlay {
+  transition: opacity 0.35s ease;
+}
+
+/* Progress gauge/bar animation */
+.bar-fill {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bar-fill.is-visible {
+  transform: scaleX(1);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .photo-reveal {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .page-enter,
+  .marquee-track,
+  .anim-cloud-slow,
+  .anim-cloud-fast,
+  .anim-drone-hover,
+  .anim-drone-sweep,
+  .anim-scan-pulse,
+  .anim-scan-beam,
+  .anim-rotor,
+  .anim-ken-burns {
+    animation: none !important;
+  }
+
+  .photo-card:hover .photo-card-img {
+    transform: none !important;
+  }
+
+  .bar-fill {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  .roof-card,
+  .roof-card::after,
+  .btn-shine::after,
+  .accordion-content,
+  .photo-card-img,
+  .photo-card-overlay {
+    transition: none !important;
+  }
+}
