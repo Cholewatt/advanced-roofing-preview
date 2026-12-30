@@ -2,13 +2,18 @@ name: Extract ZIP
 on: [push, workflow_dispatch]
 permissions:
   contents: write
+concurrency: extract-zip
 jobs:
   extract:
     if: "!contains(github.event.head_commit.message, 'Extract ZIP contents')"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - run: |
+          git checkout main && git pull origin main
           ls *.zip >/dev/null 2>&1 || exit 0
           mkdir -p /tmp/x && unzip -o '*.zip' -d /tmp/x
           rm -rf /tmp/x/.git /tmp/x/node_modules /tmp/x/.env
@@ -16,8 +21,9 @@ jobs:
           cp -a /tmp/x/. .
           rm -f *.zip
           rm -rf node_modules .env
+          echo 'legacy-peer-deps=true' > .npmrc
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -A
           git diff --cached --quiet || git commit -m "Extract ZIP contents"
-          git push
+          git push origin main
